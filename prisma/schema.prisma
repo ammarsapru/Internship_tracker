@@ -1,0 +1,82 @@
+// Internship Tracker - Prisma schema
+// Note: SQLite has no native enum support, so enum-like fields are plain
+// Strings; valid values are documented in src/lib/constants.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// KanbanStatus: WISHLIST | APPLIED | OA | INTERVIEW | OFFER | REJECTED | WITHDRAWN
+// Sponsorship: OFFERS_SPONSORSHIP | DOES_NOT_OFFER_SPONSORSHIP | US_CITIZENSHIP_REQUIRED | OTHER
+// Category: SOFTWARE | AI_ML_DATA | HARDWARE | PRODUCT | QUANT | OTHER
+// DocumentType: RESUME | COVER_LETTER | COMPANY_INFO
+
+model Internship {
+  id            String       @id @default(cuid())
+  company       String
+  role          String
+  locations     String // JSON-encoded string[]
+  url           String
+  companyUrl    String?
+  category      String       @default("OTHER")
+  sponsorship   String       @default("OTHER")
+  terms         String // JSON-encoded string[] e.g. ["Fall 2026"]
+  isPartTime    Boolean      @default(false)
+  degrees       String? // JSON-encoded string[]
+  isFaang       Boolean      @default(false)
+  requiresGrad  Boolean      @default(false)
+  active        Boolean      @default(true)
+  datePosted    DateTime?
+  source        String       @default("simplify")
+  lat           Float?
+  lng           Float?
+  locationLabel String? // primary geocoded location label
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  application   Application?
+  documents     Document[]
+}
+
+model Application {
+  id           String     @id @default(cuid())
+  internshipId String     @unique
+  internship   Internship @relation(fields: [internshipId], references: [id], onDelete: Cascade)
+  status       String     @default("WISHLIST")
+  notes        String?
+  order        Int        @default(0)
+  appliedAt    DateTime?
+  followUpAt   DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Document {
+  id           String     @id @default(cuid())
+  internshipId String
+  internship   Internship @relation(fields: [internshipId], references: [id], onDelete: Cascade)
+  type         String
+  content      String
+  createdAt    DateTime   @default(now())
+}
+
+model Settings {
+  id                  Int      @id @default(1)
+  fullName            String   @default("")
+  email               String   @default("")
+  phone               String   @default("")
+  targetRoles         String   @default("Software Engineering Intern")
+  school              String   @default("")
+  gradYear            Int?
+  masterResume        String   @default("")
+  resumeRules         String   @default("")
+  coverLetterRules    String   @default("")
+  optCptFilter        String   @default("ALL") // ALL | SPONSORS_ONLY | NO_CITIZENSHIP_REQUIRED | EXCLUDE_NO_SPONSORSHIP
+  preferredCategories String   @default("[]") // JSON-encoded Category[]
+  preferredTerms      String   @default("[\"Summer 2027\",\"Fall 2026\"]") // JSON-encoded string[]
+  updatedAt           DateTime @updatedAt
+}

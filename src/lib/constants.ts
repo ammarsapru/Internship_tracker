@@ -1,0 +1,74 @@
+export const KANBAN_STATUSES = [
+  "WISHLIST",
+  "APPLIED",
+  "OA",
+  "INTERVIEW",
+  "OFFER",
+  "REJECTED",
+  "WITHDRAWN",
+] as const;
+export type KanbanStatus = (typeof KANBAN_STATUSES)[number];
+
+export const KANBAN_LABELS: Record<KanbanStatus, string> = {
+  WISHLIST: "Wishlist",
+  APPLIED: "Applied",
+  OA: "Online Assessment",
+  INTERVIEW: "Interview",
+  OFFER: "Offer",
+  REJECTED: "Rejected",
+  WITHDRAWN: "Withdrawn",
+};
+
+export const CATEGORIES = [
+  "SOFTWARE",
+  "AI_ML_DATA",
+  "HARDWARE",
+  "PRODUCT",
+  "QUANT",
+  "OTHER",
+] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  SOFTWARE: "Software Engineering",
+  AI_ML_DATA: "AI / ML / Data Science",
+  HARDWARE: "Hardware Engineering",
+  PRODUCT: "Product Management",
+  QUANT: "Quantitative Finance",
+  OTHER: "Other",
+};
+
+export const SPONSORSHIPS = [
+  "OFFERS_SPONSORSHIP",
+  "DOES_NOT_OFFER_SPONSORSHIP",
+  "US_CITIZENSHIP_REQUIRED",
+  "OTHER",
+] as const;
+export type Sponsorship = (typeof SPONSORSHIPS)[number];
+
+export const SPONSORSHIP_LABELS: Record<Sponsorship, string> = {
+  OFFERS_SPONSORSHIP: "Offers sponsorship",
+  DOES_NOT_OFFER_SPONSORSHIP: "Does not offer sponsorship",
+  US_CITIZENSHIP_REQUIRED: "Requires U.S. citizenship",
+  OTHER: "Unspecified",
+};
+
+export const OPT_CPT_FILTERS = [
+  "ALL",
+  "SPONSORS_ONLY",
+  "NO_CITIZENSHIP_REQUIRED",
+  "EXCLUDE_NO_SPONSORSHIP",
+] as const;
+export type OptCptFilter = (typeof OPT_CPT_FILTERS)[number];
+
+export const OPT_CPT_FILTER_LABELS: Record<OptCptFilter, string> = {
+  ALL: "Show all roles (no filtering)",
+  SPONSORS_ONLY: "Only show roles that explicitly offer sponsorship",
+  NO_CITIZENSHIP_REQUIRED: "Hide roles that require U.S. citizenship",
+  EXCLUDE_NO_SPONSORSHIP: "Hide roles that do not offer sponsorship",
+};
+
+export const DOCUMENT_TYPES = ["RESUME", "COVER_LETTER", "COMPANY_INFO"] as const;
+export type DocumentTypeT = (typeof DOCUMENT_TYPES)[number];
+
+export const TARGET_TERMS = ["Summer 2027", "Fall 2026"] as const;
