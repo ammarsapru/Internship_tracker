@@ -40,10 +40,15 @@ import {
 
 type Doc = { id: string; type: string; content: string; createdAt: string };
 
-const GENERATORS: { type: string; label: string; icon: typeof FileText }[] = [
-  { type: "RESUME", label: "Generate resume", icon: FileText },
-  { type: "COVER_LETTER", label: "Generate cover letter", icon: Mail },
-  { type: "COMPANY_INFO", label: "Find out more about company", icon: Building2 },
+const GENERATORS: { type: string; label: string; tabLabel: string; icon: typeof FileText }[] = [
+  { type: "RESUME", label: "Generate resume", tabLabel: "Resume", icon: FileText },
+  { type: "COVER_LETTER", label: "Generate cover letter", tabLabel: "Cover letter", icon: Mail },
+  {
+    type: "COMPANY_INFO",
+    label: "Find out more about company",
+    tabLabel: "Company info",
+    icon: Building2,
+  },
 ];
 
 export function InternshipDetail({
@@ -225,7 +230,7 @@ export function InternshipDetail({
             <TabsList>
               {GENERATORS.map((g) => (
                 <TabsTrigger key={g.type} value={g.type}>
-                  {g.label.replace("Generate ", "").replace("Find out more about ", "Company info")}
+                  {g.tabLabel}
                 </TabsTrigger>
               ))}
             </TabsList>
