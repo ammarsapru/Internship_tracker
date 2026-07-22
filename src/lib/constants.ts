@@ -72,3 +72,22 @@ export const DOCUMENT_TYPES = ["RESUME", "COVER_LETTER", "COMPANY_INFO"] as cons
 export type DocumentTypeT = (typeof DOCUMENT_TYPES)[number];
 
 export const TARGET_TERMS = ["Summer 2027", "Fall 2026"] as const;
+
+// GitHub repos postings are pulled from. Many postings are cross-posted
+// across these repos verbatim; seeding dedupes by application URL (and a
+// fuzzy company+role+location match for repos that redirect through their
+// own URLs) and keeps every repo it was found in under sourceRepos.
+export const SOURCE_REPOS = [
+  "SimplifyJobs/Summer2026-Internships",
+  "pittcsc/Summer2026-Internships",
+  "vanshb03/Summer2026-Internships",
+  "dreamworkhq/Tech-Internships-2027",
+] as const;
+export type SourceRepo = (typeof SOURCE_REPOS)[number];
+
+export const SOURCE_REPO_LABELS: Record<SourceRepo, string> = {
+  "SimplifyJobs/Summer2026-Internships": "SimplifyJobs",
+  "pittcsc/Summer2026-Internships": "Pitt CSC",
+  "vanshb03/Summer2026-Internships": "vanshb03",
+  "dreamworkhq/Tech-Internships-2027": "DreamWorkHQ",
+};

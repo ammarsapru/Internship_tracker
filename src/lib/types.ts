@@ -16,6 +16,8 @@ export type InternshipDTO = {
   requiresGrad: boolean;
   active: boolean;
   datePosted: string | null;
+  sourceRepo: string;
+  sourceRepos: string[];
   lat: number | null;
   lng: number | null;
   locationLabel: string | null;

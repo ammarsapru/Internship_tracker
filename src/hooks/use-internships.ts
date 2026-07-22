@@ -15,12 +15,14 @@ export function useInternships(filters: FilterState) {
     if (filters.category && filters.category !== "ALL")
       params.set("category", filters.category);
     if (filters.term && filters.term !== "ALL") params.set("term", filters.term);
+    if (filters.sourceRepo && filters.sourceRepo !== "ALL")
+      params.set("sourceRepo", filters.sourceRepo);
 
     const res = await fetch(`/api/internships?${params.toString()}`);
     const data = await res.json();
     setInternships(data.internships ?? []);
     setLoading(false);
-  }, [filters.search, filters.category, filters.term]);
+  }, [filters.search, filters.category, filters.term, filters.sourceRepo]);
 
   useEffect(() => {
     refetch();

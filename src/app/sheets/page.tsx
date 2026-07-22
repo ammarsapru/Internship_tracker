@@ -10,7 +10,12 @@ import { Search } from "lucide-react";
 
 export default function SheetsPage() {
   const [search, setSearch] = useState("");
-  const { internships, loading } = useInternships({ search, category: "ALL", term: "ALL" });
+  const { internships, loading } = useInternships({
+    search,
+    category: "ALL",
+    term: "ALL",
+    sourceRepo: "ALL",
+  });
   const [workbook, setWorkbook] = useState<string>("ALL");
   const [sheet, setSheet] = useState<string>("ALL");
 

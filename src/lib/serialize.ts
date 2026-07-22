@@ -29,6 +29,8 @@ export function serializeInternship(
     requiresGrad: row.requiresGrad,
     active: row.active,
     datePosted: row.datePosted ? row.datePosted.toISOString() : null,
+    sourceRepo: row.sourceRepo,
+    sourceRepos: safeParse<string[]>(row.sourceRepos, [row.sourceRepo]),
     lat: row.lat,
     lng: row.lng,
     locationLabel: row.locationLabel,

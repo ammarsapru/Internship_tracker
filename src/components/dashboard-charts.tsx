@@ -12,8 +12,8 @@ import {
   Cell,
   Legend,
 } from "recharts";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CATEGORY_LABELS, KANBAN_LABELS } from "@/lib/constants";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CATEGORY_LABELS, KANBAN_LABELS, SOURCE_REPO_LABELS, type SourceRepo } from "@/lib/constants";
 
 const COLORS = ["#4f46e5", "#0891b2", "#d97706", "#dc2626", "#16a34a", "#7c3aed"];
 
@@ -21,10 +21,14 @@ export function DashboardCharts({
   categoryCounts,
   statusCounts,
   termCounts,
+  sourceRepoCounts,
+  crossPostedCount,
 }: {
   categoryCounts: Record<string, number>;
   statusCounts: Record<string, number>;
   termCounts: Record<string, number>;
+  sourceRepoCounts: Record<string, number>;
+  crossPostedCount: number;
 }) {
   const categoryData = Object.entries(categoryCounts).map(([key, value]) => ({
     name: CATEGORY_LABELS[key as keyof typeof CATEGORY_LABELS] ?? key,
@@ -38,6 +42,11 @@ export function DashboardCharts({
 
   const termData = Object.entries(termCounts).map(([key, value]) => ({
     name: key,
+    value,
+  }));
+
+  const sourceRepoData = Object.entries(sourceRepoCounts).map(([key, value]) => ({
+    name: SOURCE_REPO_LABELS[key as SourceRepo] ?? key,
     value,
   }));
 
@@ -87,6 +96,25 @@ export function DashboardCharts({
               <YAxis hide />
               <Tooltip />
               <Bar dataKey="value" fill="#0891b2" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">By source repo</CardTitle>
+          <CardDescription>
+            {crossPostedCount} listing{crossPostedCount === 1 ? "" : "s"} cross-posted across
+            multiple repos (deduplicated to one entry)
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="h-64">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={sourceRepoData} layout="vertical" margin={{ left: 16 }}>
+              <XAxis type="number" hide />
+              <YAxis type="category" dataKey="name" width={90} tick={{ fontSize: 11 }} />
+              <Tooltip />
+              <Bar dataKey="value" fill="#7c3aed" radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

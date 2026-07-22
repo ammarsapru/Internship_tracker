@@ -10,6 +10,7 @@ export async function GET(req: NextRequest) {
   const category = searchParams.get("category");
   const term = searchParams.get("term");
   const search = searchParams.get("search");
+  const sourceRepo = searchParams.get("sourceRepo");
   const useOptCptFilter = searchParams.get("filterOptCpt") !== "false";
 
   const rows = await prisma.internship.findMany({
@@ -32,6 +33,10 @@ export async function GET(req: NextRequest) {
 
   if (term && term !== "ALL") {
     internships = internships.filter((i) => i.terms.includes(term));
+  }
+
+  if (sourceRepo && sourceRepo !== "ALL") {
+    internships = internships.filter((i) => i.sourceRepos.includes(sourceRepo));
   }
 
   if (useOptCptFilter) {

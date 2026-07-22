@@ -3,8 +3,17 @@
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { KANBAN_LABELS, SPONSORSHIP_LABELS } from "@/lib/constants";
+import {
+  KANBAN_LABELS,
+  SPONSORSHIP_LABELS,
+  SOURCE_REPO_LABELS,
+  type SourceRepo,
+} from "@/lib/constants";
 import type { InternshipDTO } from "@/lib/types";
+
+function sourceRepoLabel(repo: string) {
+  return SOURCE_REPO_LABELS[repo as SourceRepo] ?? repo;
+}
 
 export function InternshipsDataGrid({ rows }: { rows: InternshipDTO[] }) {
   const columns: GridColDef<InternshipDTO>[] = [
@@ -48,6 +57,22 @@ export function InternshipsDataGrid({ rows }: { rows: InternshipDTO[] }) {
         <Badge variant="secondary">
           {KANBAN_LABELS[params.row.application?.status ?? "WISHLIST"]}
         </Badge>
+      ),
+    },
+    {
+      field: "sourceRepo",
+      headerName: "Source",
+      width: 170,
+      valueGetter: (_value, row) => sourceRepoLabel(row.sourceRepo),
+      renderCell: (params) => (
+        <div className="flex items-center gap-1">
+          <span>{sourceRepoLabel(params.row.sourceRepo)}</span>
+          {params.row.sourceRepos.length > 1 && (
+            <Badge variant="outline" className="text-[10px] px-1 py-0">
+              +{params.row.sourceRepos.length - 1}
+            </Badge>
+          )}
+        </div>
       ),
     },
     {

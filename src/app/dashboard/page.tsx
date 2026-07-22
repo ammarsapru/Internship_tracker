@@ -42,6 +42,13 @@ export default async function DashboardPage() {
     for (const t of i.terms) termCounts[t] = (termCounts[t] ?? 0) + 1;
   }
 
+  const sourceRepoCounts: Record<string, number> = {};
+  let crossPostedCount = 0;
+  for (const i of filtered) {
+    sourceRepoCounts[i.sourceRepo] = (sourceRepoCounts[i.sourceRepo] ?? 0) + 1;
+    if (i.sourceRepos.length > 1) crossPostedCount += 1;
+  }
+
   const recent = filtered.slice(0, 8);
 
   return (
@@ -123,6 +130,8 @@ export default async function DashboardPage() {
         categoryCounts={categoryCounts}
         statusCounts={statusCounts}
         termCounts={termCounts}
+        sourceRepoCounts={sourceRepoCounts}
+        crossPostedCount={crossPostedCount}
       />
 
       <Card>

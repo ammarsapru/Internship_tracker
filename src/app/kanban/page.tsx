@@ -12,6 +12,7 @@ export default function KanbanPage() {
     search: "",
     category: "ALL",
     term: "ALL",
+    sourceRepo: "ALL",
   });
   const { internships, loading, setInternships } = useInternships(filters);
 

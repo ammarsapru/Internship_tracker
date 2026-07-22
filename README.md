@@ -12,6 +12,9 @@ shadcn/ui, MUI, and Prisma + SQLite.
   Interview → Offer / Rejected)
 - **Sheets & Workbooks** — a spreadsheet-style workbook per role category (Software,
   AI/ML/Data, Hardware, Product, Quant), with sheets split by term
+- **Source repo tracking** — every posting is tagged with the GitHub repo(s) it was
+  found in, sortable/filterable everywhere; postings cross-posted across multiple
+  repos are deduplicated into a single entry with all sources kept for provenance
 - **Resume / cover letter / company research generation** — runs entirely through
   your locally logged-in **Claude Code CLI session** (`claude -p ...`), not the
   Anthropic API, so no API key is required
@@ -22,12 +25,22 @@ shadcn/ui, MUI, and Prisma + SQLite.
 ## Data source
 
 Seed data (`prisma/seed-data.json`) is a snapshot of active **Summer 2027** and
-**Fall 2026** listings from the community-maintained
-[SimplifyJobs/Summer2026-Internships](https://github.com/SimplifyJobs/Summer2026-Internships)
-repo (Pitt CSC & Simplify), filtered from its `.github/scripts/listings.json` feed
-and geocoded from a static city lookup table. Since it's a point-in-time snapshot,
-regenerate it periodically by re-running the same filtering logic against a fresh
-clone of that repo (see `prisma/seed.ts` for the loader).
+**Fall 2026** listings pulled from four community-maintained GitHub repos:
+
+- [SimplifyJobs/Summer2026-Internships](https://github.com/SimplifyJobs/Summer2026-Internships) (Pitt CSC & Simplify)
+- [pittcsc/Summer2026-Internships](https://github.com/pittcsc/Summer2026-Internships) — largely mirrors Simplify's feed
+- [vanshb03/Summer2026-Internships](https://github.com/vanshb03/Summer2026-Internships) — independently curated, smaller
+- [dreamworkhq/Tech-Internships-2027](https://github.com/dreamworkhq/Tech-Internships-2027) — aggregator site export
+
+Postings are heavily cross-posted between these repos (pittcsc alone shares ~76%
+of its listings with Simplify by exact URL). The importer dedupes in two passes —
+first by exact application URL, then by a fuzzy (company, role, location) match
+for repos that redirect through their own URLs — and keeps every repo a posting
+was found in for provenance (`sourceRepo` / `sourceRepos`, visible and
+sortable/filterable throughout the app). Locations are geocoded from a static
+city lookup table. Since it's a point-in-time snapshot, refresh it by re-running
+`scripts/fetch-seed-data.py` against fresh clones (instructions in the script's
+header) and re-seeding.
 
 ## Getting started
 

@@ -21,7 +21,9 @@ import {
   KANBAN_LABELS,
   CATEGORY_LABELS,
   SPONSORSHIP_LABELS,
+  SOURCE_REPO_LABELS,
   type KanbanStatus,
+  type SourceRepo,
 } from "@/lib/constants";
 import type { InternshipDTO } from "@/lib/types";
 import {
@@ -33,6 +35,7 @@ import {
   Loader2,
   Copy,
   MapPin,
+  GitBranch,
 } from "lucide-react";
 
 type Doc = { id: string; type: string; content: string; createdAt: string };
@@ -145,6 +148,16 @@ export function InternshipDetail({
         <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <MapPin className="size-4" />
           {internship.locations.join(" · ")}
+        </div>
+        <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <GitBranch className="size-4" />
+          <span>
+            Sourced from{" "}
+            {internship.sourceRepos
+              .map((r) => SOURCE_REPO_LABELS[r as SourceRepo] ?? r)
+              .join(" & ")}
+            {internship.sourceRepos.length > 1 && " (cross-posted)"}
+          </span>
         </div>
       </div>
 

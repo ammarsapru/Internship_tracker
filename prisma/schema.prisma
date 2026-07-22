@@ -21,7 +21,7 @@ model Internship {
   company       String
   role          String
   locations     String // JSON-encoded string[]
-  url           String
+  url           String       @unique
   companyUrl    String?
   category      String       @default("OTHER")
   sponsorship   String       @default("OTHER")
@@ -32,7 +32,8 @@ model Internship {
   requiresGrad  Boolean      @default(false)
   active        Boolean      @default(true)
   datePosted    DateTime?
-  source        String       @default("simplify")
+  sourceRepo    String       @default("SimplifyJobs/Summer2026-Internships") // repo this posting was first seen in
+  sourceRepos   String       @default("[]") // JSON-encoded string[] of every repo this posting was found in (cross-posting provenance)
   lat           Float?
   lng           Float?
   locationLabel String? // primary geocoded location label

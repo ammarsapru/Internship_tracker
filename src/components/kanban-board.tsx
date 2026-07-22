@@ -70,6 +70,11 @@ function KanbanCard({ internship }: { internship: InternshipDTO }) {
               {internship.locations[0]}
             </span>
           )}
+          {internship.sourceRepos.length > 1 && (
+            <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+              {internship.sourceRepos.length} sources
+            </Badge>
+          )}
         </div>
       </Card>
     </div>

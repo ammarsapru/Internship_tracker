@@ -26,6 +26,7 @@ export default function MapPage() {
     search: "",
     category: "ALL",
     term: "ALL",
+    sourceRepo: "ALL",
   });
   const { internships, loading } = useInternships(filters);
 

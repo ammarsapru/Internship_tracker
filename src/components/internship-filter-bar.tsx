@@ -8,13 +8,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CATEGORIES, CATEGORY_LABELS, TARGET_TERMS } from "@/lib/constants";
+import {
+  CATEGORIES,
+  CATEGORY_LABELS,
+  SOURCE_REPOS,
+  SOURCE_REPO_LABELS,
+  TARGET_TERMS,
+} from "@/lib/constants";
 import { Search } from "lucide-react";
 
 export type FilterState = {
   search: string;
   category: string;
   term: string;
+  sourceRepo: string;
 };
 
 export function InternshipFilterBar({
@@ -63,6 +70,22 @@ export function InternshipFilterBar({
           {TARGET_TERMS.map((t) => (
             <SelectItem key={t} value={t}>
               {t}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Select
+        value={value.sourceRepo}
+        onValueChange={(sourceRepo) => sourceRepo && onChange({ ...value, sourceRepo })}
+      >
+        <SelectTrigger className="w-full sm:w-44">
+          <SelectValue placeholder="Source repo" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="ALL">All sources</SelectItem>
+          {SOURCE_REPOS.map((r) => (
+            <SelectItem key={r} value={r}>
+              {SOURCE_REPO_LABELS[r]}
             </SelectItem>
           ))}
         </SelectContent>

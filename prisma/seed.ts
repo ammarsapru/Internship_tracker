@@ -18,6 +18,8 @@ type SeedRow = {
   requiresGrad: boolean;
   active: boolean;
   datePosted: number | null;
+  sourceRepo: string;
+  sourceRepos: string[];
   lat: number | null;
   lng: number | null;
   locationLabel: string | null;
@@ -50,7 +52,8 @@ async function main() {
         requiresGrad: row.requiresGrad,
         active: row.active,
         datePosted: row.datePosted ? new Date(row.datePosted * 1000) : null,
-        source: "simplify",
+        sourceRepo: row.sourceRepo,
+        sourceRepos: JSON.stringify(row.sourceRepos ?? [row.sourceRepo]),
         lat: row.lat,
         lng: row.lng,
         locationLabel: row.locationLabel,
