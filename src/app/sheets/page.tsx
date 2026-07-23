@@ -49,10 +49,12 @@ export default function SheetsPage() {
       </div>
 
       <Tabs value={workbook} onValueChange={setWorkbook}>
-        <TabsList className="flex-wrap h-auto">
-          <TabsTrigger value="ALL">All roles</TabsTrigger>
+        <TabsList className="w-full max-w-full justify-start overflow-x-auto">
+          <TabsTrigger value="ALL" className="shrink-0">
+            All roles
+          </TabsTrigger>
           {CATEGORIES.map((c) => (
-            <TabsTrigger key={c} value={c}>
+            <TabsTrigger key={c} value={c} className="shrink-0">
               {CATEGORY_LABELS[c]}
             </TabsTrigger>
           ))}
@@ -60,10 +62,12 @@ export default function SheetsPage() {
 
         <TabsContent value={workbook} className="mt-4 flex flex-col gap-3">
           <Tabs value={sheet} onValueChange={setSheet}>
-            <TabsList>
-              <TabsTrigger value="ALL">All terms</TabsTrigger>
+            <TabsList className="w-full max-w-full justify-start overflow-x-auto sm:w-fit">
+              <TabsTrigger value="ALL" className="shrink-0">
+                All terms
+              </TabsTrigger>
               {TARGET_TERMS.map((t) => (
-                <TabsTrigger key={t} value={t}>
+                <TabsTrigger key={t} value={t} className="shrink-0">
                   {t}
                 </TabsTrigger>
               ))}
