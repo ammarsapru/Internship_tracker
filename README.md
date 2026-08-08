@@ -15,6 +15,12 @@ shadcn/ui, MUI, and Prisma + SQLite.
 - **Source repo tracking** — every posting is tagged with the GitHub repo(s) it was
   found in, sortable/filterable everywhere; postings cross-posted across multiple
   repos are deduplicated into a single entry with all sources kept for provenance
+- **Live job search** — search LinkedIn, Indeed, Glassdoor, ZipRecruiter, Google
+  Jobs, Bayt, Naukri, and Bdjobs on demand via
+  [JobSpy](https://github.com/speedyapply/JobSpy) (read-only public listings, no
+  login), with results deduped and dropped straight into the tracker complete
+  with salary data and the full job description (used to sharpen generated
+  resumes/cover letters). Search history is recorded on the Job Search page.
 - **Resume / cover letter / company research generation** — runs entirely through
   your locally logged-in **Claude Code CLI session** (`claude -p ...`), not the
   Anthropic API, so no API key is required
@@ -46,6 +52,7 @@ header) and re-seeding.
 
 ```bash
 npm install
+pip install -r scripts/requirements.txt   # for live job search (JobSpy)
 cp .env.example .env
 npx prisma migrate deploy   # create prisma/dev.db
 npm run db:seed             # load seed-data.json
@@ -57,6 +64,13 @@ Open [http://localhost:3000](http://localhost:3000) — it redirects to `/dashbo
 Generation buttons (resume, cover letter, company info) shell out to the `claude`
 CLI on the machine running the server, so make sure it's installed and you're
 logged in (`claude` with no args, or `claude auth login`) before using them.
+
+The Job Search page (`/search`) shells out to `python3` + the `jobspy` package
+(`pip install -r scripts/requirements.txt`) to pull live listings — no LinkedIn
+login or scraping of authenticated pages involved, just public search results.
+LinkedIn specifically rate-limits unauthenticated scraping after roughly 10
+pages from one IP; the search form has an Advanced section for proxies if you
+hit that.
 
 ## Tech stack
 

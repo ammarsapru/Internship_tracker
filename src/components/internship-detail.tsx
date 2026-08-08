@@ -21,10 +21,9 @@ import {
   KANBAN_LABELS,
   CATEGORY_LABELS,
   SPONSORSHIP_LABELS,
-  SOURCE_REPO_LABELS,
   type KanbanStatus,
-  type SourceRepo,
 } from "@/lib/constants";
+import { sourceLabel, formatSalary } from "@/lib/utils";
 import type { InternshipDTO } from "@/lib/types";
 import {
   ArrowLeft,
@@ -36,6 +35,7 @@ import {
   Copy,
   MapPin,
   GitBranch,
+  DollarSign,
 } from "lucide-react";
 
 type Doc = { id: string; type: string; content: string; createdAt: string };
@@ -154,17 +154,33 @@ export function InternshipDetail({
           <MapPin className="size-4" />
           {internship.locations.join(" · ")}
         </div>
+        {formatSalary(internship.salaryMin, internship.salaryMax, internship.salaryInterval) && (
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <DollarSign className="size-4" />
+            {formatSalary(internship.salaryMin, internship.salaryMax, internship.salaryInterval)}
+          </div>
+        )}
         <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <GitBranch className="size-4" />
           <span>
-            Sourced from{" "}
-            {internship.sourceRepos
-              .map((r) => SOURCE_REPO_LABELS[r as SourceRepo] ?? r)
-              .join(" & ")}
+            Sourced from {internship.sourceRepos.map(sourceLabel).join(" & ")}
             {internship.sourceRepos.length > 1 && " (cross-posted)"}
           </span>
         </div>
       </div>
+
+      {internship.description && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Job description</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <pre className="whitespace-pre-wrap rounded-md border bg-muted/30 p-4 text-sm font-sans max-h-96 overflow-auto">
+              {internship.description}
+            </pre>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>

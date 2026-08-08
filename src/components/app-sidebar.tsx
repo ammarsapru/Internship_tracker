@@ -9,6 +9,7 @@ import {
   Sheet as SheetIcon,
   Settings,
   Briefcase,
+  SearchIcon,
 } from "lucide-react";
 import {
   Sidebar,
@@ -25,6 +26,7 @@ import {
 
 const NAV_ITEMS = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
+  { title: "Job Search", url: "/search", icon: SearchIcon },
   { title: "Map", url: "/map", icon: Map },
   { title: "Kanban Board", url: "/kanban", icon: Kanban },
   { title: "Sheets & Workbooks", url: "/sheets", icon: SheetIcon },

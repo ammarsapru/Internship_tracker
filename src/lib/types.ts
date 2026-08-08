@@ -18,6 +18,12 @@ export type InternshipDTO = {
   datePosted: string | null;
   sourceRepo: string;
   sourceRepos: string[];
+  salaryMin: number | null;
+  salaryMax: number | null;
+  salaryCurrency: string | null;
+  salaryInterval: string | null;
+  jobUrlDirect: string | null;
+  description: string | null;
   lat: number | null;
   lng: number | null;
   locationLabel: string | null;
@@ -30,6 +36,23 @@ export type InternshipDTO = {
     appliedAt: string | null;
     followUpAt: string | null;
   } | null;
+};
+
+export type SearchQueryDTO = {
+  id: string;
+  siteNames: string[];
+  searchTerm: string;
+  location: string | null;
+  jobType: string | null;
+  isRemote: boolean;
+  easyApply: boolean | null;
+  hoursOld: number | null;
+  resultsWanted: number;
+  resultCount: number;
+  newCount: number;
+  status: string;
+  error: string | null;
+  createdAt: string;
 };
 
 export type SettingsDTO = {

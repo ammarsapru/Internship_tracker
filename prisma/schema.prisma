@@ -17,30 +17,53 @@ datasource db {
 // DocumentType: RESUME | COVER_LETTER | COMPANY_INFO
 
 model Internship {
-  id            String       @id @default(cuid())
-  company       String
-  role          String
-  locations     String // JSON-encoded string[]
-  url           String       @unique
-  companyUrl    String?
-  category      String       @default("OTHER")
-  sponsorship   String       @default("OTHER")
-  terms         String // JSON-encoded string[] e.g. ["Fall 2026"]
-  isPartTime    Boolean      @default(false)
-  degrees       String? // JSON-encoded string[]
-  isFaang       Boolean      @default(false)
-  requiresGrad  Boolean      @default(false)
-  active        Boolean      @default(true)
-  datePosted    DateTime?
-  sourceRepo    String       @default("SimplifyJobs/Summer2026-Internships") // repo this posting was first seen in
-  sourceRepos   String       @default("[]") // JSON-encoded string[] of every repo this posting was found in (cross-posting provenance)
-  lat           Float?
-  lng           Float?
-  locationLabel String? // primary geocoded location label
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
-  application   Application?
-  documents     Document[]
+  id             String       @id @default(cuid())
+  company        String
+  role           String
+  locations      String // JSON-encoded string[]
+  url            String       @unique
+  companyUrl     String?
+  category       String       @default("OTHER")
+  sponsorship    String       @default("OTHER")
+  terms          String // JSON-encoded string[] e.g. ["Fall 2026"]
+  isPartTime     Boolean      @default(false)
+  degrees        String? // JSON-encoded string[]
+  isFaang        Boolean      @default(false)
+  requiresGrad   Boolean      @default(false)
+  active         Boolean      @default(true)
+  datePosted     DateTime?
+  sourceRepo     String       @default("SimplifyJobs/Summer2026-Internships") // repo/source this posting was first seen in (GitHub repo, or "jobspy:linkedin" etc for live searches)
+  sourceRepos    String       @default("[]") // JSON-encoded string[] of every repo/source this posting was found in (cross-posting provenance)
+  salaryMin      Float?
+  salaryMax      Float?
+  salaryCurrency String?
+  salaryInterval String? // yearly | monthly | hourly | daily | weekly
+  jobUrlDirect   String? // direct application link (JobSpy), when different from the listing url
+  description    String? // full job description text, when the source provides it (used to tailor generated resumes/cover letters)
+  lat            Float?
+  lng            Float?
+  locationLabel  String? // primary geocoded location label
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  application    Application?
+  documents      Document[]
+}
+
+model SearchQuery {
+  id            String   @id @default(cuid())
+  siteNames     String // JSON-encoded string[] e.g. ["linkedin","indeed"]
+  searchTerm    String
+  location      String?
+  jobType       String?
+  isRemote      Boolean  @default(false)
+  easyApply     Boolean?
+  hoursOld      Int?
+  resultsWanted Int      @default(20)
+  resultCount   Int      @default(0)
+  newCount      Int      @default(0) // how many were newly inserted vs already known
+  status        String   @default("PENDING") // PENDING | DONE | ERROR
+  error         String?
+  createdAt     DateTime @default(now())
 }
 
 model Application {

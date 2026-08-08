@@ -1,5 +1,5 @@
-import type { Internship, Application } from "@prisma/client";
-import type { InternshipDTO } from "@/lib/types";
+import type { Internship, Application, SearchQuery } from "@prisma/client";
+import type { InternshipDTO, SearchQueryDTO } from "@/lib/types";
 
 function safeParse<T>(value: string | null | undefined, fallback: T): T {
   if (!value) return fallback;
@@ -31,6 +31,12 @@ export function serializeInternship(
     datePosted: row.datePosted ? row.datePosted.toISOString() : null,
     sourceRepo: row.sourceRepo,
     sourceRepos: safeParse<string[]>(row.sourceRepos, [row.sourceRepo]),
+    salaryMin: row.salaryMin,
+    salaryMax: row.salaryMax,
+    salaryCurrency: row.salaryCurrency,
+    salaryInterval: row.salaryInterval,
+    jobUrlDirect: row.jobUrlDirect,
+    description: row.description,
     lat: row.lat,
     lng: row.lng,
     locationLabel: row.locationLabel,
@@ -51,5 +57,24 @@ export function serializeInternship(
             : null,
         }
       : null,
+  };
+}
+
+export function serializeSearchQuery(row: SearchQuery): SearchQueryDTO {
+  return {
+    id: row.id,
+    siteNames: safeParse<string[]>(row.siteNames, []),
+    searchTerm: row.searchTerm,
+    location: row.location,
+    jobType: row.jobType,
+    isRemote: row.isRemote,
+    easyApply: row.easyApply,
+    hoursOld: row.hoursOld,
+    resultsWanted: row.resultsWanted,
+    resultCount: row.resultCount,
+    newCount: row.newCount,
+    status: row.status,
+    error: row.error,
+    createdAt: row.createdAt.toISOString(),
   };
 }

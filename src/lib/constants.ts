@@ -91,3 +91,31 @@ export const SOURCE_REPO_LABELS: Record<SourceRepo, string> = {
   "vanshb03/Summer2026-Internships": "vanshb03",
   "dreamworkhq/Tech-Internships-2027": "DreamWorkHQ",
 };
+
+// Live search sites, via https://github.com/speedyapply/JobSpy (read-only,
+// no login - public job board search results).
+export const JOBSPY_SITES = [
+  "linkedin",
+  "indeed",
+  "glassdoor",
+  "zip_recruiter",
+  "google",
+  "bayt",
+  "naukri",
+  "bdjobs",
+] as const;
+export type JobSpySite = (typeof JOBSPY_SITES)[number];
+
+export const JOBSPY_SITE_LABELS: Record<JobSpySite, string> = {
+  linkedin: "LinkedIn",
+  indeed: "Indeed",
+  glassdoor: "Glassdoor",
+  zip_recruiter: "ZipRecruiter",
+  google: "Google Jobs",
+  bayt: "Bayt",
+  naukri: "Naukri",
+  bdjobs: "Bdjobs",
+};
+
+export const JOBSPY_JOB_TYPES = ["internship", "fulltime", "parttime", "contract"] as const;
+export type JobSpyJobType = (typeof JOBSPY_JOB_TYPES)[number];

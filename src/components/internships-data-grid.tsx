@@ -3,17 +3,9 @@
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import {
-  KANBAN_LABELS,
-  SPONSORSHIP_LABELS,
-  SOURCE_REPO_LABELS,
-  type SourceRepo,
-} from "@/lib/constants";
+import { KANBAN_LABELS, SPONSORSHIP_LABELS } from "@/lib/constants";
+import { sourceLabel, formatSalary } from "@/lib/utils";
 import type { InternshipDTO } from "@/lib/types";
-
-function sourceRepoLabel(repo: string) {
-  return SOURCE_REPO_LABELS[repo as SourceRepo] ?? repo;
-}
 
 export function InternshipsDataGrid({ rows }: { rows: InternshipDTO[] }) {
   const columns: GridColDef<InternshipDTO>[] = [
@@ -50,6 +42,12 @@ export function InternshipsDataGrid({ rows }: { rows: InternshipDTO[] }) {
       valueGetter: (_value, row) => SPONSORSHIP_LABELS[row.sponsorship],
     },
     {
+      field: "salary",
+      headerName: "Salary",
+      width: 140,
+      valueGetter: (_value, row) => formatSalary(row.salaryMin, row.salaryMax, row.salaryInterval) ?? "",
+    },
+    {
       field: "status",
       headerName: "Status",
       width: 140,
@@ -63,10 +61,10 @@ export function InternshipsDataGrid({ rows }: { rows: InternshipDTO[] }) {
       field: "sourceRepo",
       headerName: "Source",
       width: 170,
-      valueGetter: (_value, row) => sourceRepoLabel(row.sourceRepo),
+      valueGetter: (_value, row) => sourceLabel(row.sourceRepo),
       renderCell: (params) => (
         <div className="flex items-center gap-1">
-          <span>{sourceRepoLabel(params.row.sourceRepo)}</span>
+          <span>{sourceLabel(params.row.sourceRepo)}</span>
           {params.row.sourceRepos.length > 1 && (
             <Badge variant="outline" className="text-[10px] px-1 py-0">
               +{params.row.sourceRepos.length - 1}

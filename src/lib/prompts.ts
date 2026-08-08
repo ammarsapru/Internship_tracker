@@ -1,14 +1,28 @@
 import type { InternshipDTO, SettingsDTO } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/constants";
 
+const MAX_DESCRIPTION_CHARS = 4000;
+
 function internshipContext(internship: InternshipDTO) {
-  return `Company: ${internship.company}
+  const base = `Company: ${internship.company}
 Role: ${internship.role}
 Category: ${CATEGORY_LABELS[internship.category]}
 Location(s): ${internship.locations.join(", ")}
 Term(s): ${internship.terms.join(", ")}
 Sponsorship: ${internship.sponsorship.replaceAll("_", " ")}
 Listing URL: ${internship.url}`;
+
+  if (!internship.description) return base;
+
+  const description =
+    internship.description.length > MAX_DESCRIPTION_CHARS
+      ? internship.description.slice(0, MAX_DESCRIPTION_CHARS) + "\n[...truncated]"
+      : internship.description;
+
+  return `${base}
+
+FULL JOB POSTING TEXT (use this to match keywords, required skills, and responsibilities precisely):
+${description}`;
 }
 
 export function buildResumePrompt(internship: InternshipDTO, settings: SettingsDTO) {
@@ -32,7 +46,7 @@ TARGET INTERNSHIP
 ${internshipContext(internship)}
 
 TASK
-Produce a tailored, ATS-friendly one-page resume in clean Markdown for this specific internship. Emphasize the master resume content most relevant to this role and category. Do not fabricate experience, skills, or metrics that are not present in the master resume. Output ONLY the resume content in Markdown — no commentary, no explanations, no code fences.`;
+Produce a tailored, ATS-friendly one-page resume in clean Markdown for this specific internship. Emphasize the master resume content most relevant to this role and category. If the full job posting text is included above, mirror its key terms and required skills where genuinely supported by the master resume. Do not fabricate experience, skills, or metrics that are not present in the master resume. Output ONLY the resume content in Markdown — no commentary, no explanations, no code fences.`;
 }
 
 export function buildCoverLetterPrompt(
