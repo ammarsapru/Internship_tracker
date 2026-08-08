@@ -21,12 +21,21 @@ shadcn/ui, MUI, and Prisma + SQLite.
   login), with results deduped and dropped straight into the tracker complete
   with salary data and the full job description (used to sharpen generated
   resumes/cover letters). Search history is recorded on the Job Search page.
-- **Resume / cover letter / company research generation** — runs entirely through
-  your locally logged-in **Claude Code CLI session** (`claude -p ...`), not the
-  Anthropic API, so no API key is required
-- **Settings** — profile, master resume, custom resume/cover-letter generation
-  rules, and an **OPT/CPT sponsorship filter** that hides roles globally based on
-  your work-authorization needs
+- **Resume / cover letter / company research / project-gap generation** — four
+  one-click generators on every posting (also available as quick actions
+  straight from Job Search results), all running through your locally
+  logged-in **Claude Code CLI session** (`claude -p ...`), not the Anthropic
+  API, so no API key is required. "Recommend projects to fill gaps" diffs the
+  posting's requirements against your master resume and suggests specific,
+  scoped projects to close what's missing.
+- **Personal Info** — contact details (incl. LinkedIn/GitHub/portfolio) and
+  master resume, editable by hand, **inferred automatically from a pasted or
+  uploaded cover letter** (or any document — extracted fields are shown for
+  review before you apply them), or **uploaded directly** as a .pdf/.docx/.txt
+  resume file
+- **Settings** — custom resume/cover-letter generation rules and an
+  **OPT/CPT sponsorship filter** that hides roles globally based on your
+  work-authorization needs
 
 ## Data source
 

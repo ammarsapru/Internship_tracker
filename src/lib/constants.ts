@@ -68,7 +68,12 @@ export const OPT_CPT_FILTER_LABELS: Record<OptCptFilter, string> = {
   EXCLUDE_NO_SPONSORSHIP: "Hide roles that do not offer sponsorship",
 };
 
-export const DOCUMENT_TYPES = ["RESUME", "COVER_LETTER", "COMPANY_INFO"] as const;
+export const DOCUMENT_TYPES = [
+  "RESUME",
+  "COVER_LETTER",
+  "COMPANY_INFO",
+  "PROJECT_RECOMMENDATIONS",
+] as const;
 export type DocumentTypeT = (typeof DOCUMENT_TYPES)[number];
 
 export const TARGET_TERMS = ["Summer 2027", "Fall 2026"] as const;

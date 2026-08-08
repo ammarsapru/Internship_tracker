@@ -36,6 +36,7 @@ import {
   MapPin,
   GitBranch,
   DollarSign,
+  Lightbulb,
 } from "lucide-react";
 
 type Doc = { id: string; type: string; content: string; createdAt: string };
@@ -48,6 +49,12 @@ const GENERATORS: { type: string; label: string; tabLabel: string; icon: typeof 
     label: "Find out more about company",
     tabLabel: "Company info",
     icon: Building2,
+  },
+  {
+    type: "PROJECT_RECOMMENDATIONS",
+    label: "Recommend projects to fill gaps",
+    tabLabel: "Project ideas",
+    icon: Lightbulb,
   },
 ];
 
@@ -243,9 +250,9 @@ export function InternshipDetail({
           </div>
 
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList>
+            <TabsList className="w-full max-w-full justify-start overflow-x-auto sm:w-fit">
               {GENERATORS.map((g) => (
-                <TabsTrigger key={g.type} value={g.type}>
+                <TabsTrigger key={g.type} value={g.type} className="shrink-0">
                   {g.tabLabel}
                 </TabsTrigger>
               ))}

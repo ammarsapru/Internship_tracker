@@ -95,3 +95,49 @@ Practical tips for applying to this company/role.
 
 Be honest about the limits of your knowledge — do not fabricate specific facts, dates, or numbers you are not confident about. Output ONLY the Markdown brief, no extra commentary.`;
 }
+
+export function buildProjectRecommendationsPrompt(
+  internship: InternshipDTO,
+  settings: SettingsDTO
+) {
+  return `You are a technical career mentor helping a student strengthen their resume for a specific internship.
+
+CANDIDATE'S CURRENT RESUME (their real, existing experience — do not treat this as exhaustive of their ability, just what's documented so far):
+${settings.masterResume || "(no master resume on file — recommend broadly useful projects for this role/category instead of gap-filling specific ones)"}
+
+TARGET INTERNSHIP
+${internshipContext(internship)}
+
+TASK
+Identify the gap between what this posting is looking for and what the resume currently demonstrates, then recommend projects to close it. Output Markdown with these sections:
+## Skills & requirements this posting emphasizes
+Short bullet list, pulled from the job posting text if included above, otherwise inferred from the role/category.
+## What the resume already covers
+Short bullet list of relevant existing experience.
+## Gaps
+The specific skills/requirements above that the resume does NOT currently demonstrate.
+## Recommended projects
+3-5 concrete, scoped project ideas (buildable in days-to-a-few-weeks by a student) that would each close one or more of the identified gaps. For each: a one-line description, which gap(s) it addresses, and 2-3 specific technologies/techniques to use so it reads as intentional on a resume.
+
+Be honest and specific — do not pad with generic advice like "build more projects." Output ONLY the Markdown, no extra commentary.`;
+}
+
+export function buildProfileExtractionPrompt(sourceText: string) {
+  return `Extract the candidate's personal/contact information from the document text below (likely a cover letter or resume). Return ONLY a single JSON object, no markdown code fences, no commentary — just the raw JSON.
+
+Fields (use null for anything not present in the text — never guess or invent a value):
+{
+  "fullName": string | null,
+  "email": string | null,
+  "phone": string | null,
+  "school": string | null,
+  "gradYear": number | null,
+  "linkedinUrl": string | null,
+  "githubUrl": string | null,
+  "portfolioUrl": string | null,
+  "targetRoles": string | null
+}
+
+DOCUMENT TEXT:
+${sourceText.slice(0, 8000)}`;
+}

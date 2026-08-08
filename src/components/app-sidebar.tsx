@@ -10,6 +10,7 @@ import {
   Settings,
   Briefcase,
   SearchIcon,
+  UserCircle,
 } from "lucide-react";
 import {
   Sidebar,
@@ -32,7 +33,10 @@ const NAV_ITEMS = [
   { title: "Sheets & Workbooks", url: "/sheets", icon: SheetIcon },
 ];
 
-const CONFIG_ITEMS = [{ title: "Settings", url: "/settings", icon: Settings }];
+const CONFIG_ITEMS = [
+  { title: "Personal Info", url: "/profile", icon: UserCircle },
+  { title: "Settings", url: "/settings", icon: Settings },
+];
 
 export function AppSidebar() {
   const pathname = usePathname();

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
@@ -23,7 +23,7 @@ import {
   TARGET_TERMS,
 } from "@/lib/constants";
 import type { SettingsDTO } from "@/lib/types";
-import { Loader2, Save, ShieldCheck } from "lucide-react";
+import { Loader2, Save, ShieldCheck, UserCircle, ArrowRight } from "lucide-react";
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState<SettingsDTO | null>(null);
@@ -92,84 +92,26 @@ export default function SettingsPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
         <p className="text-sm text-muted-foreground">
-          Your profile, generation rules, and search preferences
+          Generation rules and search preferences
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Profile</CardTitle>
-          <CardDescription>Used to fill in generated resumes and cover letters</CardDescription>
-        </CardHeader>
-        <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-1.5">
-            <Label>Full name</Label>
-            <Input
-              value={settings.fullName}
-              onChange={(e) => setSettings({ ...settings, fullName: e.target.value })}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label>Email</Label>
-            <Input
-              value={settings.email}
-              onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label>Phone</Label>
-            <Input
-              value={settings.phone}
-              onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label>School</Label>
-            <Input
-              value={settings.school}
-              onChange={(e) => setSettings({ ...settings, school: e.target.value })}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label>Graduation year</Label>
-            <Input
-              type="number"
-              value={settings.gradYear ?? ""}
-              onChange={(e) =>
-                setSettings({
-                  ...settings,
-                  gradYear: e.target.value ? Number(e.target.value) : null,
-                })
-              }
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label>Target roles</Label>
-            <Input
-              value={settings.targetRoles}
-              onChange={(e) => setSettings({ ...settings, targetRoles: e.target.value })}
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Master resume</CardTitle>
-          <CardDescription>
-            Paste your full resume content here. Generated resumes will draw only from this —
-            they will not invent experience.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Textarea
-            rows={10}
-            value={settings.masterResume}
-            onChange={(e) => setSettings({ ...settings, masterResume: e.target.value })}
-            placeholder="Paste your resume content (education, experience, projects, skills)..."
-          />
-        </CardContent>
-      </Card>
+      <Link href="/profile">
+        <Card className="transition-colors hover:bg-accent/50">
+          <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div className="flex items-center gap-3">
+              <UserCircle className="size-5 text-muted-foreground" />
+              <div>
+                <CardTitle className="text-base">Personal Info</CardTitle>
+                <CardDescription>
+                  Contact details and master resume have moved here
+                </CardDescription>
+              </div>
+            </div>
+            <ArrowRight className="size-4 text-muted-foreground" />
+          </CardHeader>
+        </Card>
+      </Link>
 
       <Card>
         <CardHeader>

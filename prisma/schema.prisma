@@ -89,18 +89,22 @@ model Document {
 }
 
 model Settings {
-  id                  Int      @id @default(1)
-  fullName            String   @default("")
-  email               String   @default("")
-  phone               String   @default("")
-  targetRoles         String   @default("Software Engineering Intern")
-  school              String   @default("")
-  gradYear            Int?
-  masterResume        String   @default("")
-  resumeRules         String   @default("")
-  coverLetterRules    String   @default("")
-  optCptFilter        String   @default("ALL") // ALL | SPONSORS_ONLY | NO_CITIZENSHIP_REQUIRED | EXCLUDE_NO_SPONSORSHIP
-  preferredCategories String   @default("[]") // JSON-encoded Category[]
-  preferredTerms      String   @default("[\"Summer 2027\",\"Fall 2026\"]") // JSON-encoded string[]
-  updatedAt           DateTime @updatedAt
+  id                   Int      @id @default(1)
+  fullName             String   @default("")
+  email                String   @default("")
+  phone                String   @default("")
+  targetRoles          String   @default("Software Engineering Intern")
+  school               String   @default("")
+  gradYear             Int?
+  linkedinUrl          String   @default("")
+  githubUrl            String   @default("")
+  portfolioUrl         String   @default("")
+  masterResume         String   @default("")
+  masterResumeFilename String   @default("")
+  resumeRules          String   @default("")
+  coverLetterRules     String   @default("")
+  optCptFilter         String   @default("ALL") // ALL | SPONSORS_ONLY | NO_CITIZENSHIP_REQUIRED | EXCLUDE_NO_SPONSORSHIP
+  preferredCategories  String   @default("[]") // JSON-encoded Category[]
+  preferredTerms       String   @default("[\"Summer 2027\",\"Fall 2026\"]") // JSON-encoded string[]
+  updatedAt            DateTime @updatedAt
 }

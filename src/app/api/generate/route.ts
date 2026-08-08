@@ -7,6 +7,7 @@ import {
   buildResumePrompt,
   buildCoverLetterPrompt,
   buildCompanyInfoPrompt,
+  buildProjectRecommendationsPrompt,
 } from "@/lib/prompts";
 import { DOCUMENT_TYPES } from "@/lib/constants";
 
@@ -34,6 +35,8 @@ export async function POST(req: NextRequest) {
   let prompt: string;
   if (type === "RESUME") prompt = buildResumePrompt(internship, settings);
   else if (type === "COVER_LETTER") prompt = buildCoverLetterPrompt(internship, settings);
+  else if (type === "PROJECT_RECOMMENDATIONS")
+    prompt = buildProjectRecommendationsPrompt(internship, settings);
   else prompt = buildCompanyInfoPrompt(internship);
 
   try {

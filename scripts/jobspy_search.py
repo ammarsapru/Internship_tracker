@@ -119,12 +119,21 @@ def clean_description(text: str) -> str:
     return re.sub(r"\\([\-+*_`.!()\[\]#])", r"\1", text)
 
 
+def clean(v):
+    # pandas represents missing values as NaN, which is a *float* and (unlike
+    # None/"") is truthy - "x or fallback" doesn't catch it, so every field
+    # pulled off a DataFrame row has to be run through this before use.
+    if v is None or (isinstance(v, float) and pd.isna(v)):
+        return None
+    return v
+
+
 def row_to_internship(row: dict) -> dict:
-    title = row.get("title") or "Untitled role"
-    company = row.get("company") or "Unknown"
-    description = clean_description(row.get("description") or "")
-    location = row.get("location") or ""
-    site = row.get("site") or "jobspy"
+    title = clean(row.get("title")) or "Untitled role"
+    company = clean(row.get("company")) or "Unknown"
+    description = clean_description(clean(row.get("description")) or "")
+    location = clean(row.get("location")) or ""
+    site = clean(row.get("site")) or "jobspy"
     source = f"jobspy:{site}"
 
     company_key = re.sub(r"[^a-z0-9]", "", company.lower())
@@ -138,11 +147,6 @@ def row_to_internship(row: dict) -> dict:
         except Exception:
             date_posted_epoch = None
 
-    def clean(v):
-        if v is None or (isinstance(v, float) and pd.isna(v)):
-            return None
-        return v
-
     coords = geocode(location)
     terms = guess_terms(title, description)
 
@@ -150,7 +154,7 @@ def row_to_internship(row: dict) -> dict:
         "company": company,
         "role": title,
         "locations": [location] if location else ["Remote / Unspecified"],
-        "url": clean(row.get("job_url_direct")) or row.get("job_url"),
+        "url": clean(row.get("job_url_direct")) or clean(row.get("job_url")),
         "jobUrlDirect": clean(row.get("job_url_direct")),
         "companyUrl": clean(row.get("company_url")),
         "category": guess_category(title),
@@ -199,6 +203,7 @@ def main():
     df = scrape_jobs(**{k: v for k, v in kwargs.items() if v is not None})
 
     results = [row_to_internship(row.to_dict()) for _, row in df.iterrows()] if len(df) else []
+    results = [r for r in results if r["url"]]
     json.dump({"results": results}, sys.stdout)
 
 

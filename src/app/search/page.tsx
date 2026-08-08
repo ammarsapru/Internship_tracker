@@ -26,7 +26,15 @@ import {
   KANBAN_LABELS,
 } from "@/lib/constants";
 import type { InternshipDTO, SearchQueryDTO } from "@/lib/types";
-import { Loader2, Search, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  Loader2,
+  Search,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp,
+  FileText,
+  Mail,
+} from "lucide-react";
 
 function formatSalary(i: InternshipDTO) {
   if (i.salaryMin == null && i.salaryMax == null) return null;
@@ -55,6 +63,7 @@ export default function SearchPage() {
   const [results, setResults] = useState<InternshipDTO[] | null>(null);
   const [lastQuery, setLastQuery] = useState<SearchQueryDTO | null>(null);
   const [history, setHistory] = useState<SearchQueryDTO[]>([]);
+  const [generatingKey, setGeneratingKey] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/jobspy/history")
@@ -108,6 +117,32 @@ export default function SearchPage() {
       toast.error(err instanceof Error ? err.message : "Search failed");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function quickGenerate(internshipId: string, type: "RESUME" | "COVER_LETTER") {
+    const key = `${internshipId}:${type}`;
+    setGeneratingKey(key);
+    try {
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ internshipId, type }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Generation failed");
+      toast.success(`${type === "RESUME" ? "Resume" : "Cover letter"} generated`, {
+        action: {
+          label: "View",
+          onClick: () => {
+            window.location.href = `/internships/${internshipId}`;
+          },
+        },
+      });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Generation failed");
+    } finally {
+      setGeneratingKey(null);
     }
   }
 
@@ -290,6 +325,32 @@ export default function SearchPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant="outline">{KANBAN_LABELS[i.application?.status ?? "WISHLIST"]}</Badge>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={generatingKey !== null}
+                    onClick={() => quickGenerate(i.id, "RESUME")}
+                    title="Generate resume"
+                  >
+                    {generatingKey === `${i.id}:RESUME` ? (
+                      <Loader2 className="size-3.5 animate-spin" />
+                    ) : (
+                      <FileText className="size-3.5" />
+                    )}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={generatingKey !== null}
+                    onClick={() => quickGenerate(i.id, "COVER_LETTER")}
+                    title="Generate cover letter"
+                  >
+                    {generatingKey === `${i.id}:COVER_LETTER` ? (
+                      <Loader2 className="size-3.5 animate-spin" />
+                    ) : (
+                      <Mail className="size-3.5" />
+                    )}
+                  </Button>
                   <a
                     href={i.url}
                     target="_blank"

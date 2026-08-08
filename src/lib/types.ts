@@ -63,7 +63,11 @@ export type SettingsDTO = {
   targetRoles: string;
   school: string;
   gradYear: number | null;
+  linkedinUrl: string;
+  githubUrl: string;
+  portfolioUrl: string;
   masterResume: string;
+  masterResumeFilename: string;
   resumeRules: string;
   coverLetterRules: string;
   optCptFilter: string;
